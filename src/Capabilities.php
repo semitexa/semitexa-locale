@@ -28,15 +28,18 @@ use Semitexa\Core\Attribute\Capability;
         'a sentence written into the template, which nobody can translate later without editing it',
     ],
     usage: <<<'USAGE'
-        // src/modules/Shop/src/Application/View/locales/en.json, and uk.json beside it with the same keys:
+        // src/modules/Shop/src/Application/View/locales/en.json, and uk.json beside it with the same keys. The modules
+        // share one list of keys, and the first to load one keeps it: begin yours with the module's name.
         {"shop.title": "Orders", "shop.greeting": "Hello, {{name}}", "shop.items": {"one": "{{count}} item", "other": "{{count}} items"}}
+        // Ukrainian counts in three forms:
+        "shop.items": {"one": "{{count}} товар", "few": "{{count}} товари", "many": "{{count}} товарів"}
 
         // In a template:
         <h1>{{ trans('shop.title') }}</h1>
         <p>{{ trans('shop.greeting', {name: user.name}) }}</p>
         <p>{{ trans_choice('shop.items', count) }}</p>
 
-        // In PHP: Semitexa\Ssr\Application\Service\I18n\Translator::trans('shop.title').
+        // In PHP, with semitexa/ssr: Semitexa\Ssr\Application\Service\I18n\Translator::trans('shop.title').
         // The files are read once per worker: bin/semitexa server:restart app after a change.
         USAGE,
 )]
